@@ -47,3 +47,7 @@ _archiwum/a04-plan-and-execute.ipynb
 *.json
 *.pyc
 *.pyc
+prompts/worflow-agentic-ts.md
+docs/social-promos.md
+docs/seo-metadata.md
+docs/agentic-forecasting-skill-setup.md
