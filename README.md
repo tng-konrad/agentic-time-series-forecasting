@@ -37,3 +37,15 @@ This repo is about agentic workflows for time series problems:
    Pattern: Evaluator-optimizer.
 
    A local Ollama model (`qwen3.5:9b-q8_0`) alternates between reviewer and analyst roles in a bounded two-revision pre-execution loop across four seeded defect cases and one clean control (`shuffled`, `overlap`, `uncertainty`, `comparison`, `clean`). Deterministic Python checks split chronology, target overlap, and an independent numerical gate alongside a separate canonical `weekly_naive` vs `ridge` conformal forecast on 1,826 daily demand rows. Evaluate gate detection, loop termination (`duplicate`, `request_failed`, `revision_exhausted`), clean-control false alarms, and proposition-level audit support separately from final forecast coverage.
+
+7. A07: Give a forecast portfolio a supervisor
+
+   Pattern: Orchestrator-workers.
+
+   A local Ollama model (`qwen3.5:9b-q8_0`) acts as a bounded portfolio supervisor over ten stores across three states, dispatching scoped worker instances to test `recent_mean`, `weekly_naive`, or `croston` against a `weekday_mean` routine incumbent across three weekly seven-day origins. Python enforces schema contracts, adopts candidates only on strict four-fold validation MAE improvement, and reconciles store forecasts and rolling conformal intervals bottom-up to state and total levels. Compare the supervisor against the routine baseline and an exhaustive full pipeline across accuracy, coherence, observation-use rate, explanation audits, and measured runtime.
+
+8. A08: The forecast has shipped: now something changes
+
+   Pattern: Event-driven stateful monitoring.
+
+   A local Ollama model (`qwen3.5:9b-q8_0`) runs inside a checkpointed, wake-limited monitoring loop over three controlled 48-hour NYC taxi demand streams (`case_A` spike, `case_B` sustained shift, `case_C` late shift) against an already-shipping weekday-hour median baseline and a calibrated 99% conformal residual threshold. Deterministic Python handles SHA-256 checkpoints, fixed evidence packs, action contract validation (`wait`, `close`, `insufficient`, `propose`), and an external human-review gate before any baseline offset applies. Measure alert and recommendation delays, notification burden across grouping policies, contract rejections, and factual audit support.
