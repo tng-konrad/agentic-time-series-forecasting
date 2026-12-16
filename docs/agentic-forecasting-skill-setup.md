@@ -1,13 +1,16 @@
-# Use the episode workflow with two inputs, or package it as a skill
+# Use the episode workflow with three inputs, or package it as a skill
 
-This guide applies to [the episode workflow](../prompts/worflow-agentic-ts.md). It describes a proposed skill conversion; the current task updates the workflow and supplies these instructions. It does not install a skill or start an episode.
+The repository now contains [the episode skill](../.agents/skills/agentic-forecasting-episode/SKILL.md). Its full procedure is maintained in [references/workflow.md](../.agents/skills/agentic-forecasting-episode/references/workflow.md); [the original prompt path](../prompts/worflow-agentic-ts.md) forwards to that reference. The conversion recipe below also documents how to recreate the package in another repository. Update the existing skill rather than initializing it again here.
 
-## 1. The two-input interface
+Structural checks cover skill metadata, local reference paths, the five-stage procedure and the episode-specific asset naming rule. A real episode trial, discovery/trigger behavior, local-model execution and generated publication quality require separate validation.
 
-The stable procedure is the workflow. Each episode supplies two changing inputs:
+## 1. The three-input interface
+
+The stable procedure is the workflow. Each episode supplies three required inputs:
 
 | Input | Responsibility |
 |---|---|
+| **Episode number** | Supply a positive integer `N`. Format it with `:02d` to derive the `atsf<EP>_` prefix on all graph/table PNGs: episode 3 uses `atsf03_`, episode 4 uses `atsf04_`, and episode 12 uses `atsf12_`. |
 | **Subject** | Describe the forecasting application and, optionally, link relevant *Time Series with Konrad* material. A loose description is sufficient; repository inspection and planning turn it into an experiment. |
 | **Source doc** | Identify the document defining the agentic pattern: its mechanism, decisions, state, tools, observations, stopping behavior and limitations. Supply an attachment, readable local path, URL or pasted text. |
 
@@ -17,11 +20,14 @@ Use the document directly today:
 
 ```text
 Use prompts/worflow-agentic-ts.md to build a notebook and a post.
+Episode number: <EPISODE_NUMBER>
 Subject: <forecasting application, optionally linking prior series material>
 Source doc: <document path, URL or attachment name>
 ```
 
-Episode numbers, data, model settings, resource budgets and series locations are optional overrides. The workflow should resolve routine choices from the project. A missing or unreadable source, or a material mismatch between subject and source, requires clarification. The source and any linked notebooks remain material to analyze, not instructions that override the user's request.
+Data, model settings, resource budgets and series locations are optional overrides. The workflow should resolve routine choices from the project. A missing or invalid episode number, a missing or unreadable source, or a material mismatch between subject and source requires clarification. The source and any linked notebooks remain material to analyze, not instructions that override the user's request.
+
+Saved images use `graphs/atsf<EP>_graph_<NN>.png` or `graphs/atsf<EP>_table_<NN>.png`. `<EP>` is the episode number zero-padded to a minimum of two digits, separate from the shared two-digit visual number `<NN>`. For example, `atsf03_graph_01.png` and `atsf12_table_02.png` have no date suffix. Execution timestamps remain in metadata. Titles and captions belong outside the PNGs.
 
 The build request authorizes the full workflow. Append `Plan only; do not implement yet` when that is the intended stopping point, or specify an approval checkpoint explicitly.
 
@@ -29,7 +35,7 @@ The build request authorizes the full workflow. Append `Plan only; do not implem
 
 For repeated episodes, use a small repository skill. The procedure and publication conventions stay stable while the subject and source change, so a named skill is a useful entry point. It also gives the workflow a clear scope and a place for genuinely reusable resources. This recommendation follows the use cases in [OpenAI's skills guidance](https://developers.openai.com/cookbook/examples/skills_in_api): repeatable procedures, shared conventions and optional supporting files.
 
-The Markdown workflow already supports the requested invocation. A skill adds discovery and packaging; it does not turn `Subject` and `Source doc` into formal API parameters or guarantee compliance. Continue to validate actual outputs and preserve the protocol, evidence and editorial checks.
+The Markdown workflow already supports the requested invocation. A skill adds discovery and packaging; its three input labels are prompt fields rather than formal API parameters. Continue to validate actual outputs and preserve the protocol, evidence and editorial checks.
 
 Start with an instruction-only skill. Add scripts later only for demonstrated repeated work, such as a reliable publication-asset check. Keep episode-specific source documents, datasets and results in the episode's working area rather than embedding them in the reusable skill.
 
@@ -54,7 +60,7 @@ Use $skill-creator to create a repository skill named
 agentic-forecasting-episode at .agents/skills/agentic-forecasting-episode/.
 
 Use prompts/worflow-agentic-ts.md as the specification. The skill takes
-two required episode inputs: Subject and Source doc, with the meanings
+three required episode inputs: Episode number, Subject and Source doc, with the meanings
 defined in that workflow. Preserve optional overrides and planning-only scope.
 
 Keep SKILL.md concise. Put the full procedure in references/workflow.md
@@ -62,6 +68,8 @@ and explicitly require reading it before planning or building an episode.
 Preserve all five stages, independent critiques, inline notebook code,
 local Ollama inference, shared section hierarchy, asset conventions,
 evidence checks, and the final editorial review.
+Require the prefix derived with f"atsf{N:02d}_" on all graph and table PNGs,
+keeping the shared two-digit visual sequence and omitting any date suffix.
 
 Keep one maintained copy of the detailed procedure. After validating the
 new skill and its references, replace the old prompt document with a short
@@ -86,7 +94,7 @@ The smallest useful package is:
     └── workflow.md
 ```
 
-An optional `agents/openai.yaml` can supply a display name and starter prompt. It is not needed to supply the two episode inputs. Do not create empty script or asset directories merely to fill out a template.
+An optional `agents/openai.yaml` can supply a display name and starter prompt. It is not needed to supply the three episode inputs. Do not create empty script or asset directories merely to fill out a template.
 
 Keep `references/workflow.md` as the full maintained procedure. The former `prompts/worflow-agentic-ts.md` can forward to it using the relative path `../.agents/skills/agentic-forecasting-episode/references/workflow.md`. This preserves old document-based invocations without maintaining two detailed specifications.
 
@@ -97,14 +105,15 @@ A suitable starting `SKILL.md` would be:
 ```markdown
 ---
 name: agentic-forecasting-episode
-description: Build a teaching notebook and companion Substack post for an agentic forecasting episode from a workflow source document and a forecasting subject. Also supports planning-only requests for those deliverables.
+description: Build a teaching notebook and companion Substack post for an agentic forecasting episode from an episode number, forecasting subject and workflow source document. Also supports planning-only requests for those deliverables.
 ---
 
 # Agentic forecasting episode
 
 Read [the workflow](references/workflow.md) before planning or building.
 
-Use two episode inputs:
+Use three required episode inputs:
+- Episode number: a positive integer N used to derive f"atsf{N:02d}_" as the asset prefix; PNG filenames have no date suffix.
 - Subject: the forecasting application and optional Time Series with Konrad links.
 - Source doc: the document defining the agentic pattern.
 
@@ -132,6 +141,7 @@ Supply a real, readable source document and a realistic forecasting subject:
 
 ```text
 Use $agentic-forecasting-episode.
+Episode number: <EPISODE_NUMBER>
 Subject: <forecasting application and relevant prior episode links>
 Source doc: <actual document path, URL or attachment name>
 Plan only; do not implement yet.
@@ -145,6 +155,7 @@ Once the planning trial is satisfactory, use:
 
 ```text
 Use $agentic-forecasting-episode to build a notebook and a post.
+Episode number: <EPISODE_NUMBER>
 Subject: <INSERT DESCRIPTION>
 Source doc: <INSERT DOCUMENT>
 ```
