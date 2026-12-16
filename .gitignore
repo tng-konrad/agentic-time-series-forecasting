@@ -44,3 +44,4 @@ examples/module02_panel/reader_fit_bank.json.gz
 examples/module02_panel/reader_timings.json
 examples/module02_panel/reader_work.json
 _archiwum/a04-plan-and-execute.ipynb
+*.json
