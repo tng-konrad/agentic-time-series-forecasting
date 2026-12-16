@@ -25,3 +25,15 @@ This repo is about agentic workflows for time series problems:
    Pattern: Plan-and-execute.
 
    A local Ollama model (`qwen3.5:9b-q8_0`) writes an upfront experiment contract and dependency ledger across ten daily store demand series, while Python handles fitting, scoring, and a Ljung–Box residual monitor. When the initial trend check fails, Python pauses blocked downstream steps, retains completed artifacts, and triggers one bounded revision adding `bsm` and `sarimax`. Compare the repaired plan against `seasonal_naive`, the unrevised counterfactual, and a fixed log-BSM comparator on 90-day forecasts, retaining unresolved diagnostics, explanation-audit results, and measured runtime.
+
+5. A05: Several specialists investigate the same forecast
+
+   Pattern: Fan-out / fan-in.
+
+   Three isolated branches of a local Ollama model (`qwen3.5:9b-q8_0`) investigate the same ten daily retail item series in parallel, each bounded to a distinct candidate menu: statistical (`snaive`, `weekday_mean`), trained neural (`DirectLinear`, `DirectGRU`), and pretrained foundation models (`Chronos-2`, `Chronos-Bolt-small`). Python enforces JSON action contracts, waits at a deterministic barrier, and selects or averages eligible 14-day forecasts by three-fold validation MASE. Compare winner selection and an equal-weight branch ensemble against `snaive`, retaining unattempted methods, explanation-audit results, and measured local queueing overhead.
+
+6. A06: Give the forecasting workflow a reviewer
+
+   Pattern: Evaluator-optimizer.
+
+   A local Ollama model (`qwen3.5:9b-q8_0`) alternates between reviewer and analyst roles in a bounded two-revision pre-execution loop across four seeded defect cases and one clean control (`shuffled`, `overlap`, `uncertainty`, `comparison`, `clean`). Deterministic Python checks split chronology, target overlap, and an independent numerical gate alongside a separate canonical `weekly_naive` vs `ridge` conformal forecast on 1,826 daily demand rows. Evaluate gate detection, loop termination (`duplicate`, `request_failed`, `revision_exhausted`), clean-control false alarms, and proposition-level audit support separately from final forecast coverage.
